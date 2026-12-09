@@ -1,17 +1,19 @@
+@'
 pipeline {
     agent any
- 
+
     stages {
-        stage('Checkout') {
+        stage('Build') {
             steps {
-                echo 'Code retrieved from GitHub'
+                echo 'Building the application'
             }
         }
- 
-        stage('Run Python') {
+
+        stage('Test') {
             steps {
-                bat '"C:\\Users\\Dr S JAYANTHI\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" hello.py' 
+                echo 'Running tests'
             }
         }
     }
 }
+'@ | Set-Content -Path .\Jenkinsfile -Encoding ascii
